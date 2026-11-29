@@ -186,7 +186,7 @@
             `;
 
             // Store facility ID for booking
-            window.currentFacilityId = facility.id;
+            window.currentFacilityId = facility._id;
             window.currentFacilityPrice = facility.price_per_hour;
             
             // Initialize calendar
@@ -311,7 +311,7 @@
                 <div class="time-slots-grid">
                     ${slots.map(slot => `
                         <div class="time-slot-card ${slot.status}" 
-                             onclick="${slot.status === 'available' ? `selectSlot(${slot.id}, '${date}', '${slot.start_time}', '${slot.end_time}')` : ''}">
+                             onclick="${slot.status === 'available' ? `selectSlot('${slot._id}', '${date}', '${slot.start_time}', '${slot.end_time}')` : ''}">
                             <div class="time-slot-time">${formatTime(slot.start_time)}</div>
                             <div class="time-slot-status">${slot.status.charAt(0).toUpperCase() + slot.status.slice(1)}</div>
                         </div>

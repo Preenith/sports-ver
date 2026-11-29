@@ -53,6 +53,11 @@ router.get('/:id', async (req, res) => {
     try {
         const { id } = req.params;
 
+        // Validate MongoDB ObjectId format
+        if (!mongoose.Types.ObjectId.isValid(id)) {
+            return res.status(400).json({ error: 'Invalid facility ID format' });
+        }
+
         const facility = await Facility.findById(id);
 
         if (!facility || facility.status !== 'active') {
@@ -62,7 +67,7 @@ router.get('/:id', async (req, res) => {
         // Get reviews for this facility
         const reviews = await Review.find({ facility_id: id })
             .populate('user_id', 'name')
-            .sort({ created_at: -1 });
+            .sort({ createdAt: -1 });
 
         // Calculate average rating
         const allReviews = await Review.find({ facility_id: id });
@@ -92,6 +97,11 @@ router.get('/:id/availability', async (req, res) => {
     try {
         const { id } = req.params;
         const { date } = req.query;
+
+        // Validate MongoDB ObjectId format
+        if (!mongoose.Types.ObjectId.isValid(id)) {
+            return res.status(400).json({ error: 'Invalid facility ID format' });
+        }
 
         if (!date) {
             return res.status(400).json({ error: 'Date parameter is required' });
