@@ -240,6 +240,17 @@ router.post('/slots', authenticateToken, requireAdmin, async (req, res) => {
             return res.status(400).json({ error: 'All fields are required' });
         }
 
+        // Validate MongoDB ObjectId format
+        if (!mongoose.Types.ObjectId.isValid(facility_id)) {
+            return res.status(400).json({ error: 'Invalid facility ID format' });
+        }
+
+        // Check if facility exists
+        const facility = await Facility.findById(facility_id);
+        if (!facility) {
+            return res.status(404).json({ error: 'Facility not found' });
+        }
+
         const slot = await TimeSlot.create({
             facility_id,
             date: new Date(date),
@@ -254,6 +265,9 @@ router.post('/slots', authenticateToken, requireAdmin, async (req, res) => {
         });
     } catch (error) {
         console.error('Add slot error:', error);
+        if (error.code === 11000) {
+            return res.status(400).json({ error: 'This time slot already exists for this facility' });
+        }
         res.status(500).json({ error: 'Failed to add time slot' });
     }
 });
@@ -263,6 +277,11 @@ router.put('/slots/:id', authenticateToken, requireAdmin, async (req, res) => {
     try {
         const { id } = req.params;
         const { status } = req.body;
+
+        // Validate MongoDB ObjectId format
+        if (!mongoose.Types.ObjectId.isValid(id)) {
+            return res.status(400).json({ error: 'Invalid slot ID format' });
+        }
 
         if (!['available', 'booked', 'unavailable'].includes(status)) {
             return res.status(400).json({ error: 'Invalid status' });

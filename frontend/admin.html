@@ -422,7 +422,7 @@
                                         <td>₹${facility.price_per_hour}</td>
                                         <td><span class="badge ${facility.status === 'active' ? 'badge-success' : 'badge-danger'}">${facility.status}</span></td>
                                         <td>
-                                            <button class="btn btn-sm btn-danger" onclick="deleteFacility(${facility.id})">
+                                            <button class="btn btn-sm btn-danger" onclick="deleteFacility('${facility._id}')">
                                                 <i class="fas fa-trash"></i>
                                             </button>
                                         </td>
@@ -529,7 +529,7 @@
             fetch('/api/facilities')
             .then(response => response.json())
             .then(data => {
-                const options = data.facilities.map(f => `<option value="${f.id}">${f.name}</option>`).join('');
+                const options = data.facilities.map(f => `<option value="${f._id}">${f.name}</option>`).join('');
                 document.getElementById('slotFacilityFilter').innerHTML = '<option value="">All Facilities</option>' + options;
                 document.getElementById('slotFacility').innerHTML = '<option value="">Select Facility</option>' + options;
             })
@@ -572,7 +572,7 @@
                                         <td>${slot.start_time} - ${slot.end_time}</td>
                                         <td><span class="badge ${slot.status === 'available' ? 'badge-success' : slot.status === 'booked' ? 'badge-danger' : 'badge-warning'}">${slot.status}</span></td>
                                         <td>
-                                            <select class="form-select form-select-sm" style="width: auto;" onchange="updateSlotStatus(${slot.id}, this.value)">
+                                            <select class="form-select form-select-sm" style="width: auto;" onchange="updateSlotStatus('${slot._id}', this.value)">
                                                 <option value="available" ${slot.status === 'available' ? 'selected' : ''}>Available</option>
                                                 <option value="unavailable" ${slot.status === 'unavailable' ? 'selected' : ''}>Unavailable</option>
                                             </select>
@@ -697,7 +697,7 @@
                                         <td><span class="badge ${booking.booking_status === 'confirmed' ? 'badge-success' : booking.booking_status === 'cancelled' ? 'badge-danger' : 'badge-info'}">${booking.booking_status}</span></td>
                                         <td>
                                             ${booking.booking_status === 'confirmed' ? `
-                                                <button class="btn btn-sm btn-danger" onclick="cancelBooking(${booking.id})">
+                                                <button class="btn btn-sm btn-danger" onclick="cancelBooking('${booking._id}')">
                                                     <i class="fas fa-times"></i> Cancel
                                                 </button>
                                             ` : '-'}
@@ -776,7 +776,7 @@
                                         <td><span class="badge ${user.status === 'active' ? 'badge-success' : 'badge-danger'}">${user.status}</span></td>
                                         <td>
                                             <button class="btn btn-sm ${user.status === 'active' ? 'btn-danger' : 'btn-success'}" 
-                                                    onclick="toggleUserStatus(${user.id}, '${user.status === 'active' ? 'inactive' : 'active'}')">
+                                                    onclick="toggleUserStatus('${user._id}', '${user.status === 'active' ? 'inactive' : 'active'}')">
                                                 ${user.status === 'active' ? 'Deactivate' : 'Activate'}
                                             </button>
                                         </td>
