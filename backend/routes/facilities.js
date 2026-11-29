@@ -107,9 +107,18 @@ router.get('/:id/availability', async (req, res) => {
             return res.status(400).json({ error: 'Date parameter is required' });
         }
 
+        // Query for slots on the given date (handle date range to avoid timezone issues)
+        const startDate = new Date(date);
+        startDate.setHours(0, 0, 0, 0);
+        const endDate = new Date(date);
+        endDate.setHours(23, 59, 59, 999);
+
         const slots = await TimeSlot.find({
             facility_id: id,
-            date: new Date(date)
+            date: {
+                $gte: startDate,
+                $lte: endDate
+            }
         }).sort({ start_time: 1 });
 
         res.json({ slots });
