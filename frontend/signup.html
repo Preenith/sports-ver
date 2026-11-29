@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - SportConnect</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 0;
+            background: linear-gradient(rgba(4, 25, 52, 0.35), rgba(3, 45, 38, 0.42)),
+                        url('images/login-bg.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+        .signup-card {
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, .65);
+            background: rgba(255, 255, 255, .94);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .signup-input:focus {
+            border-color: #16a36a !important;
+            box-shadow: 0 0 0 .2rem rgba(22, 163, 106, .15) !important;
+        }
+        @media (max-width: 576px) {
+            body { background-attachment: scroll; padding: 20px 0; }
+            .signup-card .card-body { padding: 2rem !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-5">
+                <div class="card signup-card shadow-lg">
+                    <div class="card-body p-4">
+                        <div class="text-center mb-3">
+                            <div style="width: 55px; height: 55px; background: linear-gradient(135deg, #16a36a, #08734a); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 12px;">
+                                <i class="fas fa-running text-white" style="font-size: 22px;"></i>
+                            </div>
+                            <h3 style="color: #111c2e; font-weight: 800; font-family: 'Manrope', sans-serif; font-size: 24px; margin-bottom: 5px;">Create Account</h3>
+                            <p style="color: #68758a; font-size: 13px; margin-bottom: 0;">Join SportConnect today</p>
+                        </div>
+                        
+                        <div id="alertContainer"></div>
+                        
+                        <form id="signupForm">
+                            <div class="mb-3">
+                                <label for="name" style="color: #34445a; font-weight: 700; font-size: 13px; margin-bottom: 6px; display: block;">Full Name</label>
+                                <div style="position: relative;">
+                                    <input type="text" class="form-control signup-input" id="name" required placeholder="Enter your full name" style="padding-left: 42px; height: 46px; border-radius: 10px; border: 1px solid #dce4ee; font-size: 14px;">
+                                    <i class="fas fa-user" style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #68758a; font-size: 14px;"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="email" style="color: #34445a; font-weight: 700; font-size: 13px; margin-bottom: 6px; display: block;">Email Address</label>
+                                <div style="position: relative;">
+                                    <input type="email" class="form-control signup-input" id="email" required placeholder="Enter your email" style="padding-left: 42px; height: 46px; border-radius: 10px; border: 1px solid #dce4ee; font-size: 14px;">
+                                    <i class="fas fa-envelope" style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #68758a; font-size: 14px;"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="phone" style="color: #34445a; font-weight: 700; font-size: 13px; margin-bottom: 6px; display: block;">Phone Number</label>
+                                <div style="position: relative;">
+                                    <input type="tel" class="form-control signup-input" id="phone" placeholder="Enter your phone number (optional)" style="padding-left: 42px; height: 46px; border-radius: 10px; border: 1px solid #dce4ee; font-size: 14px;">
+                                    <i class="fas fa-phone" style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #68758a; font-size: 14px;"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="password" style="color: #34445a; font-weight: 700; font-size: 13px; margin-bottom: 6px; display: block;">Password</label>
+                                <div style="position: relative;">
+                                    <input type="password" class="form-control signup-input" id="password" required placeholder="Create a password (min 6 characters)" style="padding-left: 42px; height: 46px; border-radius: 10px; border: 1px solid #dce4ee; font-size: 14px;">
+                                    <i class="fas fa-lock" style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #68758a; font-size: 14px;"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="confirmPassword" style="color: #34445a; font-weight: 700; font-size: 13px; margin-bottom: 6px; display: block;">Confirm Password</label>
+                                <div style="position: relative;">
+                                    <input type="password" class="form-control signup-input" id="confirmPassword" required placeholder="Confirm your password" style="padding-left: 42px; height: 46px; border-radius: 10px; border: 1px solid #dce4ee; font-size: 14px;">
+                                    <i class="fas fa-lock" style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #68758a; font-size: 14px;"></i>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="btn w-100" style="height: 46px; border-radius: 10px; background: linear-gradient(135deg, #19b879, #08734a); color: white; font-weight: 800; border: none; font-size: 15px;">
+                                <i class="fas fa-user-plus me-2"></i>Create Account
+                            </button>
+                        </form>
+                        
+                        <div class="text-center mt-3">
+                            <p style="color: #68758a; font-size: 13px; margin-bottom: 8px;">Already have an account? <a href="login.html" style="color: #08734a; font-weight: 700; text-decoration: none;">Login</a></p>
+                            <a href="index.html" style="color: #68758a; font-size: 12px; text-decoration: none;">Back to Home</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.getElementById('signupForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                showAlert('Passwords do not match', 'danger');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showAlert('Password must be at least 6 characters', 'danger');
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ name, email, phone, password, confirmPassword })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    localStorage.setItem('token', data.token);
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    
+                    showAlert('Registration successful! Redirecting...', 'success');
+                    
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 1500);
+                } else {
+                    showAlert(data.error || 'Registration failed', 'danger');
+                }
+            } catch (error) {
+                console.error('Registration error:', error);
+                showAlert('An error occurred. Please try again.', 'danger');
+            }
+        });
+        
+        function showAlert(message, type) {
+            const alertContainer = document.getElementById('alertContainer');
+            alertContainer.innerHTML = `
+                <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+                    ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            `;
+        }
+        
+        // Check if already logged in
+        window.onload = function() {
+            const token = localStorage.getItem('token');
+            if (token) {
+                window.location.href = 'index.html';
+            }
+        };
+    </script>
+</body>
+</html>
