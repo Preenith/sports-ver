@@ -251,9 +251,13 @@ router.post('/slots', authenticateToken, requireAdmin, async (req, res) => {
             return res.status(404).json({ error: 'Facility not found' });
         }
 
+        // Handle date properly to avoid timezone issues
+        const slotDate = new Date(date);
+        slotDate.setHours(12, 0, 0, 0); // Set to noon to avoid timezone shifts
+
         const slot = await TimeSlot.create({
             facility_id,
-            date: new Date(date),
+            date: slotDate,
             start_time,
             end_time,
             status: 'available'
@@ -312,7 +316,15 @@ router.get('/slots/daily', authenticateToken, requireAdmin, async (req, res) => 
         const query = {};
         
         if (date) {
-            query.date = new Date(date);
+            // Handle date range to avoid timezone issues
+            const startDate = new Date(date);
+            startDate.setHours(0, 0, 0, 0);
+            const endDate = new Date(date);
+            endDate.setHours(23, 59, 59, 999);
+            query.date = {
+                $gte: startDate,
+                $lte: endDate
+            };
         }
 
         if (facility_id) {

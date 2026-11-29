@@ -24,11 +24,19 @@ router.post('/', authenticateToken, async (req, res) => {
             return res.status(400).json({ error: 'Facility ID, slot ID, and date are required' });
         }
 
-        // Get slot details
+        // Get slot details (handle date range to avoid timezone issues)
+        const startDate = new Date(date);
+        startDate.setHours(0, 0, 0, 0);
+        const endDate = new Date(date);
+        endDate.setHours(23, 59, 59, 999);
+
         const slot = await TimeSlot.findOne({
             _id: slot_id,
             facility_id: facility_id,
-            date: new Date(date)
+            date: {
+                $gte: startDate,
+                $lte: endDate
+            }
         }).session(session);
 
         if (!slot) {
@@ -59,7 +67,7 @@ router.post('/', authenticateToken, async (req, res) => {
             user_id: userId,
             facility_id: facility_id,
             slot_id: slot_id,
-            booking_date: new Date(date),
+            booking_date: slot.date,
             start_time: slot.start_time,
             end_time: slot.end_time,
             amount: facility.price_per_hour,
