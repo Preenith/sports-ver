@@ -52,7 +52,7 @@ router.get('/stats', authenticateToken, requireAdmin, async (req, res) => {
         
         // Today's bookings
         const todayBookings = await Booking.countDocuments({
-            created_at: { $gte: new Date().setHours(0, 0, 0, 0) }
+            createdAt: { $gte: new Date().setHours(0, 0, 0, 0) }
         });
         
         // Upcoming bookings
@@ -79,60 +79,70 @@ router.get('/stats', authenticateToken, requireAdmin, async (req, res) => {
         const totalRevenue = revenueResult.length > 0 ? revenueResult[0].total : 0;
         
         // Most booked sport
-        const sportStats = await Booking.aggregate([
-            {
-                $lookup: {
-                    from: 'facilities',
-                    localField: 'facility_id',
-                    foreignField: '_id',
-                    as: 'facility'
+        let mostBookedSport = 'N/A';
+        try {
+            const sportStats = await Booking.aggregate([
+                {
+                    $lookup: {
+                        from: 'facilities',
+                        localField: 'facility_id',
+                        foreignField: '_id',
+                        as: 'facility'
+                    }
+                },
+                {
+                    $unwind: '$facility'
+                },
+                {
+                    $group: {
+                        _id: '$facility.sport_type',
+                        count: { $sum: 1 }
+                    }
+                },
+                {
+                    $sort: { count: -1 }
+                },
+                {
+                    $limit: 1
                 }
-            },
-            {
-                $unwind: '$facility'
-            },
-            {
-                $group: {
-                    _id: '$facility.sport_type',
-                    count: { $sum: 1 }
-                }
-            },
-            {
-                $sort: { count: -1 }
-            },
-            {
-                $limit: 1
-            }
-        ]);
-        
+            ]);
+            mostBookedSport = sportStats.length > 0 ? sportStats[0]._id : 'N/A';
+        } catch (aggError) {
+            console.error('Sport stats aggregation error:', aggError);
+        }
+
         // Facility usage statistics
-        const facilityUsage = await Booking.aggregate([
-            {
-                $lookup: {
-                    from: 'facilities',
-                    localField: 'facility_id',
-                    foreignField: '_id',
-                    as: 'facility'
+        let facilityUsage = [];
+        try {
+            facilityUsage = await Booking.aggregate([
+                {
+                    $lookup: {
+                        from: 'facilities',
+                        localField: 'facility_id',
+                        foreignField: '_id',
+                        as: 'facility'
+                    }
+                },
+                {
+                    $unwind: '$facility'
+                },
+                {
+                    $group: {
+                        _id: '$facility._id',
+                        name: { $first: '$facility.name' },
+                        booking_count: { $sum: 1 }
+                    }
+                },
+                {
+                    $sort: { booking_count: -1 }
+                },
+                {
+                    $limit: 5
                 }
-            },
-            {
-                $unwind: '$facility'
-            },
-            {
-                $group: {
-                    _id: '$facility._id',
-                    name: { $first: '$facility.name' },
-                    booking_count: { $sum: 1 }
-                }
-            },
-            {
-                $sort: { booking_count: -1 }
-            },
-            {
-                $limit: 5
-            }
-            
-        ]);
+            ]);
+        } catch (aggError) {
+            console.error('Facility usage aggregation error:', aggError);
+        }
 
         res.json({
             stats: {
@@ -141,7 +151,7 @@ router.get('/stats', authenticateToken, requireAdmin, async (req, res) => {
                 today_bookings: todayBookings,
                 upcoming_bookings: upcomingBookings,
                 total_revenue: totalRevenue,
-                most_booked_sport: sportStats.length > 0 ? sportStats[0]._id : 'N/A',
+                most_booked_sport: mostBookedSport,
                 facility_usage: facilityUsage
             }
         });
